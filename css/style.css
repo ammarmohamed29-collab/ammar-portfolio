@@ -489,3 +489,13 @@ footer {
 #closeVideoModal:hover {
   color: #fff;
 }
+
+#youtubePlayer {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 360px;
+  display: block;
+  border-radius: 12px;
+  border: 0;
+}
