@@ -45,8 +45,12 @@
             <span class="tag">CLI</span>
           </div>
         </div>
+        <!-- داخل كارت مشروع السوبر ماركت -->
         <div class="project-links">
-          <a href="https://github.com" target="_blank">View on GitHub &rarr;</a>
+          <a href="ammar-run://supermarket" class="local-protocol-btn">Run Local</a>
+          <button type="button" class="demo-video-btn" data-video="videos/supermarket-demo.mp4" data-title="Super Market Web App Demo">
+            Watch Demo ▶
+          </button>
         </div>
       </div>
 
@@ -62,7 +66,10 @@
           </div>
         </div>
         <div class="project-links">
-          <a href="https://github.com" target="_blank">View on GitHub &rarr;</a>
+          <a href="ammar-run://atm" class="local-protocol-btn">Run Local</a>
+          <button type="button" class="demo-video-btn" data-video="videos/ATM-demo.mp4" data-title="ATM App Demo">
+            Watch Demo ▶
+          </button>
         </div>
       </div>
 
@@ -78,7 +85,8 @@
           </div>
         </div>
         <div class="project-links">
-          <a href="https://github.com" target="_blank">View on GitHub &rarr;</a>
+          <a href="launchers/run-ml.bat" class="local-launch">Launch Local</a>
+          <a href="https://github.com" target="_blank">GitHub &rarr;</a>
         </div>
       </div>
 
@@ -103,6 +111,19 @@
   <footer>
     <p>Designed & Built by Ammar &copy; 2026</p>
   </footer>
+  <!-- Video Demo Modal -->
+  <div id="videoModal" class="video-modal" style="display: none;">
+    <div class="video-modal-content">
+      <div class="video-modal-header">
+        <h3 id="videoModalTitle">Project Demo</h3>
+        <button type="button" id="closeVideoModal" aria-label="Close">&times;</button>
+      </div>
+      <video id="demoVideoPlayer" controls playsinline style="width: 100%; border-radius: 12px; background: #000;">
+        <source id="demoVideoSource" src="" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+    </div>
+  </div>
 
   <script src="js/script.js"></script>
 </body>
