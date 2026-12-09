@@ -101,29 +101,49 @@ if (localProtocolButtons.length > 0 && window.location.hostname.includes('github
   });
 }
 
-// 6. Demo Video Modal Controls
+// Demo Video Modal Controls (Local MP4 + YouTube Support)
 const videoModal = document.getElementById('videoModal');
 const videoPlayer = document.getElementById('demoVideoPlayer');
 const videoSource = document.getElementById('demoVideoSource');
+const ytPlayer = document.getElementById('youtubePlayer');
 const videoTitle = document.getElementById('videoModalTitle');
 const closeVideoBtn = document.getElementById('closeVideoModal');
 
 if (videoModal && videoPlayer && videoSource) {
   document.querySelectorAll('.demo-video-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      const ytId = btn.getAttribute('data-youtube');
       const src = btn.getAttribute('data-video');
       const title = btn.getAttribute('data-title') || 'Project Demo';
       videoTitle.textContent = title;
-      videoSource.src = src;
-      videoPlayer.load();
+
+      if (ytId && ytPlayer) {
+        videoPlayer.style.display = 'none';
+        videoPlayer.pause();
+        ytPlayer.style.display = 'block';
+        ytPlayer.src = `https://www.youtube-nocookie.com/embed/${ytId}`;
+      } else if (src) {
+        if (ytPlayer) {
+          ytPlayer.style.display = 'none';
+          ytPlayer.src = '';
+        }
+        videoPlayer.style.display = 'block';
+        videoSource.src = src;
+        videoPlayer.load();
+        videoPlayer.play().catch(() => {});
+      }
+
       videoModal.style.display = 'flex';
-      videoPlayer.play().catch(() => {});
     });
   });
 
   const closeModal = () => {
     videoPlayer.pause();
     videoSource.src = '';
+    if (ytPlayer) {
+      ytPlayer.src = '';
+      ytPlayer.style.display = 'none';
+    }
     videoModal.style.display = 'none';
   };
 
