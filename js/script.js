@@ -1,0 +1,94 @@
+// 1. Typing Effect in Home Page
+const typingElement = document.getElementById('typing-text');
+if (typingElement) {
+  const words = ['ML models.', 'Python tools.', 'clean interfaces.'];
+  let wordIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function typeEffect() {
+    const currentWord = words[wordIndex];
+    if (isDeleting) {
+      typingElement.textContent = currentWord.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typingElement.textContent = currentWord.substring(0, charIndex + 1);
+      charIndex++;
+    }
+
+    let speed = isDeleting ? 50 : 100;
+
+    if (!isDeleting && charIndex === currentWord.length) {
+      speed = 1800; // Pause at end of word
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      speed = 400;
+    }
+
+    setTimeout(typeEffect, speed);
+  }
+
+  typeEffect();
+}
+
+// 2. Project Filtering in Projects Page
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+if (filterButtons.length > 0) {
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Remove active class from all buttons
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filterValue = btn.getAttribute('data-filter');
+
+      projectCards.forEach(card => {
+        const categories = card.getAttribute('data-category');
+        if (filterValue === 'all' || categories.includes(filterValue)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+}
+
+// 3. Contact Form Submission Feedback
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    formStatus.style.display = 'block';
+    formStatus.textContent = `Thanks, ${name}! Your message has been received.`;
+    contactForm.reset();
+  });
+}
+
+// 4. Private Page Access Check
+const unlockForm = document.getElementById('unlock-form');
+const passInput = document.getElementById('pass-input');
+const passError = document.getElementById('pass-error');
+const privateLock = document.getElementById('private-lock');
+const privateContent = document.getElementById('private-content');
+
+if (unlockForm) {
+  const SECRET_CODE = '1234'; // غير الكود ده للي تحبه
+
+  unlockForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (passInput.value === SECRET_CODE) {
+      privateLock.style.display = 'none';
+      privateContent.style.display = 'block';
+    } else {
+      passError.style.display = 'block';
+    }
+  });
+}

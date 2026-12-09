@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Ammar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">&lt;Ammar<span>/</span>&gt;</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <span class="hero-badge">My Work</span>
+      <h1>Featured Projects</h1>
+      <p>A collection of software systems, web applications, and machine learning models I've built.</p>
+    </div>
+
+    <!-- أزرار الفلترة -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="python">Python</button>
+      <button class="filter-btn" data-filter="web">Web / Flask</button>
+      <button class="filter-btn" data-filter="ml">Machine Learning</button>
+    </div>
+
+    <div class="grid-3">
+      <!-- Project 1 -->
+      <div class="card project-card" data-category="python">
+        <div>
+          <h3>Supermarket Management System</h3>
+          <p>A multi-role management system featuring inventory tracking, automated low-stock alerts, net profit calculations, and persistent file storage.</p>
+          <div class="tags" style="margin-top: 1rem;">
+            <span class="tag">Python</span>
+            <span class="tag">File I/O</span>
+            <span class="tag">CLI</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com" target="_blank">View on GitHub &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="card project-card" data-category="web python">
+        <div>
+          <h3>ATM Banking Web App</h3>
+          <p>An interactive banking simulation built with Python and Flask, featuring secure PIN authentication, balance tracking, and transaction history.</p>
+          <div class="tags" style="margin-top: 1rem;">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">HTML/CSS</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com" target="_blank">View on GitHub &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="card project-card" data-category="ml python">
+        <div>
+          <h3>Predictive ML Pipeline</h3>
+          <p>End-to-end supervised machine learning workflow with data preprocessing, exploratory analysis, and Random Forest classification.</p>
+          <div class="tags" style="margin-top: 1rem;">
+            <span class="tag">scikit-learn</span>
+            <span class="tag">pandas</span>
+            <span class="tag">Seaborn</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com" target="_blank">View on GitHub &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="card project-card" data-category="web">
+        <div>
+          <h3>Personal Portfolio Website</h3>
+          <p>A responsive, dark-themed multi-page portfolio website built from scratch using pure HTML, CSS, and vanilla JavaScript.</p>
+          <div class="tags" style="margin-top: 1rem;">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com" target="_blank">View on GitHub &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Designed & Built by Ammar &copy; 2026</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

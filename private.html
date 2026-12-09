@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private | Ammar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">&lt;Ammar<span>/</span>&gt;</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <!-- شاشة الباسورد (تقدر تشيلها لو مش عايز باسورد) -->
+    <div id="private-lock" class="card" style="max-width: 420px; margin: 3rem auto;">
+      <span class="hero-badge">Restricted Area</span>
+      <h2 style="margin-bottom: 0.6rem;">Private Notes</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">
+        Enter access code to view this page.
+      </p>
+      <form id="unlock-form">
+        <div class="form-group">
+          <input type="password" id="pass-input" placeholder="Access code" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock</button>
+        <p id="pass-error" style="color: #f87171; font-size: 0.85rem; margin-top: 0.8rem; display: none;">
+          Incorrect code.
+        </p>
+      </form>
+    </div>
+
+    <!-- محتوى الصفحة بعد الدخول -->
+    <div id="private-content" style="display: none;">
+      <div class="page-header">
+        <span class="hero-badge">Personal Space</span>
+        <h1>Private</h1>
+        <p>Personal thoughts, training notes, and things outside the public portfolio.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Discipline & Routine</h3>
+          <p>Staying consistent with early mornings, boxing rounds, and gym sessions builds focus that carries straight into coding.</p>
+        </div>
+        <div class="card">
+          <h3>Current Focus</h3>
+          <p>Sharpening Python, Flask, and machine learning fundamentals while building real projects step by step.</p>
+        </div>
+        <div class="card">
+          <h3>Personal Notes</h3>
+          <p>Write whatever personal reminders, goals, or reflections you want to keep here.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Designed & Built by Ammar &copy; 2026</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
