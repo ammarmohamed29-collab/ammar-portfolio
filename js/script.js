@@ -92,3 +92,44 @@ if (unlockForm) {
     }
   });
 }
+
+// 5. Local Custom Protocol Handling (Local vs GitHub Pages)
+const localProtocolButtons = document.querySelectorAll('.local-protocol-btn');
+if (localProtocolButtons.length > 0 && window.location.hostname.includes('github.io')) {
+  localProtocolButtons.forEach(btn => {
+    btn.style.display = 'none';
+  });
+}
+
+// 6. Demo Video Modal Controls
+const videoModal = document.getElementById('videoModal');
+const videoPlayer = document.getElementById('demoVideoPlayer');
+const videoSource = document.getElementById('demoVideoSource');
+const videoTitle = document.getElementById('videoModalTitle');
+const closeVideoBtn = document.getElementById('closeVideoModal');
+
+if (videoModal && videoPlayer && videoSource) {
+  document.querySelectorAll('.demo-video-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-video');
+      const title = btn.getAttribute('data-title') || 'Project Demo';
+      videoTitle.textContent = title;
+      videoSource.src = src;
+      videoPlayer.load();
+      videoModal.style.display = 'flex';
+      videoPlayer.play().catch(() => {});
+    });
+  });
+
+  const closeModal = () => {
+    videoPlayer.pause();
+    videoSource.src = '';
+    videoModal.style.display = 'none';
+  };
+
+  if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeModal);
+
+  videoModal.addEventListener('click', (e) => {
+    if (e.target === videoModal) closeModal();
+  });
+}
