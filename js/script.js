@@ -62,13 +62,62 @@ if (filterButtons.length > 0) {
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
 
-if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
+if (contactForm && formStatus) {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('name').value;
+
+    const isArabic = document.documentElement.lang === 'ar';
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : '';
+
+    const payload = {
+      access_key: document.getElementById('web3formsKey')?.value || 'e18d76bb-de16-42fe-9697-39bc2dccbedb',
+      name: document.getElementById('name')?.value.trim(),
+      email: document.getElementById('email')?.value.trim(),
+      message: document.getElementById('message')?.value.trim(),
+      subject: 'New Portfolio Contact Message'
+    };
+
     formStatus.style.display = 'block';
-    formStatus.textContent = `Thanks, ${name}! Your message has been received.`;
-    contactForm.reset();
+    formStatus.style.color = 'var(--text-secondary)';
+    formStatus.textContent = isArabic ? 'جاري إرسال الرسالة...' : 'Sending your message...';
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        formStatus.style.color = 'var(--accent)';
+        formStatus.textContent = isArabic
+          ? `شكراً يا ${payload.name}! تم إرسال رسالتك بنجاح.`
+          : `Thanks, ${payload.name}! Your message has been sent.`;
+        contactForm.reset();
+      } else {
+        formStatus.style.color = '#f87171';
+        formStatus.textContent = isArabic
+          ? 'تعذر إرسال الرسالة، حاول مرة أخرى.'
+          : 'Could not send message. Please try again.';
+      }
+    } catch (err) {
+      formStatus.style.color = '#f87171';
+      formStatus.textContent = isArabic
+        ? 'حدث خطأ في الاتصال بالشبكة.'
+        : 'Network error while sending message.';
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
   });
 }
 
@@ -101,7 +150,7 @@ if (localProtocolButtons.length > 0 && window.location.hostname.includes('github
   });
 }
 
-// Demo Video Modal Controls (Local MP4 + YouTube Support)
+// 6. Demo Video Modal Controls (Local MP4 + YouTube Support)
 const videoModal = document.getElementById('videoModal');
 const videoPlayer = document.getElementById('demoVideoPlayer');
 const videoSource = document.getElementById('demoVideoSource');
@@ -153,3 +202,244 @@ if (videoModal && videoPlayer && videoSource) {
     if (e.target === videoModal) closeModal();
   });
 }
+
+// 7. Language Switcher (EN <-> AR) with localStorage persistence
+const translations = {
+  en: {
+    lang_btn: 'العربية',
+    title_index: 'Ammar | Software Developer',
+    title_about: 'About Me | Ammar',
+    title_projects: 'Projects | Ammar',
+    title_contact: 'Contact | Ammar',
+    title_private: 'Private | Ammar',
+
+    nav_home: 'Home',
+    nav_about: 'About',
+    nav_projects: 'Projects',
+    nav_contact: 'Contact',
+    footer_text: 'Designed & Built by Ammar © 2026',
+
+    // Index
+    hero_badge: 'Hi, my name is',
+    hero_name: 'Ammar.',
+    hero_role_prefix: 'I build software, web apps, and',
+    hero_desc: "I'm a 16-year-old software developer from Egypt focused on Python development, responsive web design, and exploring Machine Learning to build practical, real-world solutions.",
+    btn_explore: 'Explore My Projects',
+    btn_more_about: 'More About Me',
+    card1_title: '01. Python & Systems',
+    card1_desc: 'Building structured backend logic, management systems, and automated tools using clean Python code.',
+    card2_title: '02. Web Development',
+    card2_desc: 'Creating fast, responsive interfaces with HTML, CSS, JavaScript, and Flask web applications.',
+    card3_title: '03. Machine Learning',
+    card3_desc: 'Analyzing data and training predictive models using pandas, numpy, seaborn, and scikit-learn.',
+
+    // About
+    about_badge: 'Who I Am',
+    about_heading: 'About Me',
+    about_subtitle: 'A closer look at my journey in software development, AI, and personal discipline.',
+    about_p1: "Hi, I'm <strong>Ammar</strong> — a 16-year-old software developer and tech enthusiast from Egypt. My journey in programming started with a curiosity about how systems work under the hood, which quickly turned into building real-world applications from scratch.",
+    about_p2: "I specialize in <strong>Python development</strong>, responsive web technologies (HTML, CSS, JavaScript, Flask), and exploring <strong>Machine Learning</strong> workflows. Whether it's architecting a multi-role management system or designing clean user interfaces, I love turning complex ideas into practical, working software.",
+    about_p3: "Outside of coding, I'm deeply committed to physical discipline through <strong>boxing and strength training</strong>. Both in the ring and at the keyboard, I believe consistency and problem-solving are what drive real progress.",
+    skills_lang_title: 'Languages & Core',
+    skills_web_title: 'Web & Frameworks',
+    skills_ml_title: 'Data Science & ML',
+    tag_responsive: 'Responsive Design',
+    private_link: 'Private',
+
+    // Projects
+    projects_badge: 'My Work',
+    projects_heading: 'Featured Projects',
+    projects_subtitle: "A collection of software systems, web applications, and machine learning models I've built.",
+    filter_all: 'All',
+    filter_python: 'Python',
+    filter_web: 'Web / Flask',
+    filter_ml: 'Machine Learning',
+    proj1_title: 'Supermarket Management System',
+    proj1_desc: 'A multi-role management system featuring inventory tracking, automated low-stock alerts, net profit calculations, and persistent file storage.',
+    proj2_title: 'ATM Banking Web App',
+    proj2_desc: 'An interactive banking simulation built with Python and Flask, featuring secure PIN authentication, balance tracking, and transaction history.',
+    proj3_title: 'Predictive ML Pipeline',
+    proj3_desc: 'End-to-end supervised machine learning workflow with data preprocessing, exploratory analysis, and Random Forest classification.',
+    proj4_title: 'Personal Portfolio Website',
+    proj4_desc: 'A responsive, dark-themed multi-page portfolio website built from scratch using pure HTML, CSS, and vanilla JavaScript.',
+    btn_run_local: 'Run Local',
+    btn_watch_demo: 'Watch Demo',
+    btn_launch_local: 'Launch Local',
+    btn_github: 'GitHub →',
+    btn_view_github: 'View on GitHub →',
+    modal_default_title: 'Project Demo',
+    video_not_supported: 'Your browser does not support the video tag.',
+
+    // Contact
+    contact_badge: 'Get In Touch',
+    contact_heading: 'Contact Me',
+    contact_subtitle: 'Have a question, project idea, or just want to connect? Send me a message.',
+    connect_title: 'Connect Directly',
+    connect_desc: 'Feel free to reach out through any of my social profiles or send a quick message using the form.',
+    link_github: 'GitHub Profile →',
+    link_instagram: 'Instagram →',
+    link_tiktok: 'TikTok →',
+    link_email: 'Email Me →',
+    label_name: 'Your Name',
+    ph_name: 'Enter your name',
+    label_email: 'Your Email',
+    ph_email: 'Enter your email',
+    label_message: 'Message',
+    ph_message: 'Write your message here...',
+    btn_send: 'Send Message',
+
+    // Private
+    lock_badge: 'Restricted Area',
+    lock_title: 'Private Notes',
+    lock_desc: 'Enter access code to view this page.',
+    ph_pass: 'Access code',
+    btn_unlock: 'Unlock',
+    pass_error: 'Incorrect code.',
+    priv_badge: 'Personal Space',
+    priv_heading: 'Private',
+    priv_subtitle: 'Personal thoughts, training notes, and things outside the public portfolio.',
+    priv_c1_title: 'Discipline & Routine',
+    priv_c1_desc: 'Staying consistent with early mornings, boxing rounds, and gym sessions builds focus that carries straight into coding.',
+    priv_c2_title: 'Current Focus',
+    priv_c2_desc: 'Sharpening Python, Flask, and machine learning fundamentals while building real projects step by step.',
+    priv_c3_title: 'Personal Notes',
+    priv_c3_desc: 'Write whatever personal reminders, goals, or reflections you want to keep here.'
+  },
+
+  ar: {
+    lang_btn: 'English',
+    title_index: 'عمار | مطور برمجيات',
+    title_about: 'عني | عمار',
+    title_projects: 'المشاريع | عمار',
+    title_contact: 'تواصل معي | عمار',
+    title_private: 'خاص | عمار',
+
+    nav_home: 'الرئيسية',
+    nav_about: 'عني',
+    nav_projects: 'المشاريع',
+    nav_contact: 'تواصل',
+    footer_text: 'تصميم وتطوير عمار © 2026',
+
+    // Index
+    hero_badge: 'أهلاً، أنا',
+    hero_name: 'عمار.',
+    hero_role_prefix: 'أبني برمجيات، تطبيقات ويب، و',
+    hero_desc: 'أنا مطور برمجيات من مصر عندي 16 سنة، أركز على تطوير بايثون وتصميم الويب المتجاوب واستكشاف تعلم الآلة لبناء حلول عملية واقعية.',
+    btn_explore: 'استكشف مشاريعي',
+    btn_more_about: 'اعرف المزيد عني',
+    card1_title: '01. بايثون والأنظمة',
+    card1_desc: 'بناء منطق خلفي منظم، أنظمة إدارة، وأدوات مؤتمتة باستخدام كود بايثون نظيف.',
+    card2_title: '02. تطوير الويب',
+    card2_desc: 'إنشاء واجهات سريعة ومتجاوبة باستخدام HTML و CSS و JavaScript وتطبيقات ويب بـ Flask.',
+    card3_title: '03. تعلم الآلة',
+    card3_desc: 'تحليل البيانات وتدريب نماذج التنبؤ باستخدام pandas و numpy و seaborn و scikit-learn.',
+
+    // About
+    about_badge: 'من أنا',
+    about_heading: 'عني',
+    about_subtitle: 'نظرة أقرب على رحلتي في تطوير البرمجيات، الذكاء الاصطناعي، والانضباط الشخصي.',
+    about_p1: 'أهلاً، أنا <strong>عمار</strong> — مطور برمجيات ومهتم بالتكنولوجيا عندي 16 سنة من مصر. بدأت رحلتي في البرمجة بدافع الفضول لمعرفة طريقة عمل الأنظمة من الداخل، وسرعان ما تحول ذلك إلى بناء تطبيقات واقعية من الصفر.',
+    about_p2: 'أتخصص في <strong>تطوير بايثون</strong>، وتقنيات الويب المتجاوبة (HTML, CSS, JavaScript, Flask)، واستكشاف مسارات <strong>تعلم الآلة</strong>. سواء في تصميم نظام إدارة متعدد الصلاحيات أو بناء واجهات مستخدم نظيفة، أحب تحويل الأفكار المعقدة إلى برمجيات عملية تعمل فعلياً.',
+    about_p3: 'بعيداً عن البرمجة، أهتم بشدة بالانضباط البدني من خلال <strong>الملاكمة وتمارين القوة</strong>. سواء في الحلبة أو أمام لوحة المفاتيح، أؤمن أن الاستمرارية وحل المشكلات هما أساس التقدم الحقيقي.',
+    skills_lang_title: 'اللغات والأساسيات',
+    skills_web_title: 'الويب وأطر العمل',
+    skills_ml_title: 'علوم البيانات وتعلم الآلة',
+    tag_responsive: 'تصميم متجاوب',
+    private_link: 'خاص',
+
+    // Projects
+    projects_badge: 'أعمالي',
+    projects_heading: 'مشاريع مختارة',
+    projects_subtitle: 'مجموعة من الأنظمة البرمجية، تطبيقات الويب، ونماذج تعلم الآلة التي قمت ببنائها.',
+    filter_all: 'الكل',
+    filter_python: 'بايثون',
+    filter_web: 'ويب / فلاسك',
+    filter_ml: 'تعلم الآلة',
+    proj1_title: 'نظام إدارة السوبر ماركت',
+    proj1_desc: 'نظام إدارة متعدد الصلاحيات يشمل تتبع المخزون، تنبيهات انخفاض الكمية التلقائية، حساب صافي الربح، وحفظ البيانات بشكل دائم.',
+    proj2_title: 'تطبيق ويب للصراف الآلي (ATM)',
+    proj2_desc: 'محاكاة تفاعلية للعمليات البنكية مبنية بـ Python و Flask تشمل التحقق الآمن بالـ PIN، متابعة الرصيد، وسجل العمليات.',
+    proj3_title: 'مسار عمل تنبؤي بتعلم الآلة',
+    proj3_desc: 'خطوات متكاملة للتعلم الآلي الموجه تشمل تجهيز البيانات، الاستكشاف التحليلي، والتصنيف باستخدام Random Forest.',
+    proj4_title: 'موقع البورتفوليو الشخصي',
+    proj4_desc: 'موقع بورتفوليو متعدد الصفحات بتصميم داكن متجاوب مبني من الصفر باستخدام HTML و CSS و JavaScript.',
+    btn_run_local: 'تشغيل محلي',
+    btn_watch_demo: 'مشاهدة العرض',
+    btn_launch_local: 'تشغيل محلي',
+    btn_github: '← GitHub',
+    btn_view_github: '← عرض على GitHub',
+    modal_default_title: 'عرض المشروع',
+    video_not_supported: 'متصفحك لا يدعم تشغيل الفيديو.',
+
+    // Contact
+    contact_badge: 'تواصل معي',
+    contact_heading: 'تواصل معي',
+    contact_subtitle: 'لديك سؤال، فكرة مشروع، أو ترغب في التواصل؟ أرسل لي رسالة.',
+    connect_title: 'تواصل مباشرة',
+    connect_desc: 'لا تتردد في التواصل عبر أي من حساباتي الاجتماعية أو إرسال رسالة سريعة عبر النموذج.',
+    link_github: '← حساب GitHub',
+    link_instagram: '← إنستغرام',
+    link_tiktok: '← تيك توك',
+    link_email: '← راسلني بالبريد',
+    label_name: 'اسمك',
+    ph_name: 'أدخل اسمك',
+    label_email: 'بريدك الإلكتروني',
+    ph_email: 'أدخل بريدك الإلكتروني',
+    label_message: 'الرسالة',
+    ph_message: 'اكتب رسالتك هنا...',
+    btn_send: 'إرسال الرسالة',
+
+    // Private
+    lock_badge: 'منطقة مقيدة',
+    lock_title: 'ملاحظات خاصة',
+    lock_desc: 'أدخل رمز الدخول لعرض هذه الصفحة.',
+    ph_pass: 'رمز الدخول',
+    btn_unlock: 'فتح',
+    pass_error: 'رمز الدخول غير صحيح.',
+    priv_badge: 'مساحة شخصية',
+    priv_heading: 'خاص',
+    priv_subtitle: 'أفكار شخصية، ملاحظات التدريب، وأمور خارج البورتفوليو العام.',
+    priv_c1_title: 'الانضباط والروتين',
+    priv_c1_desc: 'الاستمرارية في الاستيقاظ مبكراً، جولات الملاكمة، وتمارين الجيم تبني تركيزاً ينعكس مباشرة على البرمجة.',
+    priv_c2_title: 'التركيز الحالي',
+    priv_c2_desc: 'تطوير أساسيات Python و Flask وتعلم الآلة مع بناء مشاريع حقيقية خطوة بخطوة.',
+    priv_c3_title: 'ملاحظات شخصية',
+    priv_c3_desc: 'اكتب هنا أي تذكيرات أو أهداف أو تأملات شخصية ترغب في الاحتفاظ بها.'
+  }
+};
+
+const langToggleBtn = document.getElementById('langToggleBtn');
+
+function applyLanguage(lang) {
+  const safeLang = lang === 'ar' ? 'ar' : 'en';
+
+  document.documentElement.lang = safeLang;
+  localStorage.setItem('site_lang', safeLang);
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[safeLang] && translations[safeLang][key] !== undefined) {
+      el.innerHTML = translations[safeLang][key];
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (translations[safeLang] && translations[safeLang][key] !== undefined) {
+      el.setAttribute('placeholder', translations[safeLang][key]);
+    }
+  });
+
+  if (langToggleBtn) {
+    langToggleBtn.textContent = translations[safeLang].lang_btn;
+  }
+}
+
+if (langToggleBtn) {
+  langToggleBtn.addEventListener('click', () => {
+    const currentLang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+  });
+}
+
+applyLanguage(localStorage.getItem('site_lang') || 'en');

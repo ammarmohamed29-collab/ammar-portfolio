@@ -3,35 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Private | Ammar</title>
+  <title data-i18n="title_private">Private | Ammar</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
   <nav>
     <a href="index.html" class="logo">&lt;Ammar<span>/</span>&gt;</a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="about.html" data-i18n="nav_about">About</a></li>
+      <li><a href="projects.html" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
     </ul>
+    <button type="button" id="langToggleBtn" class="lang-toggle-btn" aria-label="Switch Language">
+      العربية
+    </button>
   </nav>
 
   <main class="container">
     <!-- شاشة الباسورد (تقدر تشيلها لو مش عايز باسورد) -->
     <div id="private-lock" class="card" style="max-width: 420px; margin: 3rem auto;">
-      <span class="hero-badge">Restricted Area</span>
-      <h2 style="margin-bottom: 0.6rem;">Private Notes</h2>
-      <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">
+      <span class="hero-badge" data-i18n="lock_badge">Restricted Area</span>
+      <h2 style="margin-bottom: 0.6rem;" data-i18n="lock_title">Private Notes</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;" data-i18n="lock_desc">
         Enter access code to view this page.
       </p>
       <form id="unlock-form">
         <div class="form-group">
-          <input type="password" id="pass-input" placeholder="Access code" required>
+          <input type="password" id="pass-input" placeholder="Access code" data-i18n-placeholder="ph_pass" required>
         </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock</button>
-        <p id="pass-error" style="color: #f87171; font-size: 0.85rem; margin-top: 0.8rem; display: none;">
+        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="btn_unlock">Unlock</button>
+        <p id="pass-error" style="color: #f87171; font-size: 0.85rem; margin-top: 0.8rem; display: none;" data-i18n="pass_error">
           Incorrect code.
         </p>
       </form>
@@ -40,30 +46,30 @@
     <!-- محتوى الصفحة بعد الدخول -->
     <div id="private-content" style="display: none;">
       <div class="page-header">
-        <span class="hero-badge">Personal Space</span>
-        <h1>Private</h1>
-        <p>Personal thoughts, training notes, and things outside the public portfolio.</p>
+        <span class="hero-badge" data-i18n="priv_badge">Personal Space</span>
+        <h1 data-i18n="priv_heading">Private</h1>
+        <p data-i18n="priv_subtitle">Personal thoughts, training notes, and things outside the public portfolio.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <h3>Discipline & Routine</h3>
-          <p>Staying consistent with early mornings, boxing rounds, and gym sessions builds focus that carries straight into coding.</p>
+          <h3 data-i18n="priv_c1_title">Discipline & Routine</h3>
+          <p data-i18n="priv_c1_desc">Staying consistent with early mornings, boxing rounds, and gym sessions builds focus that carries straight into coding.</p>
         </div>
         <div class="card">
-          <h3>Current Focus</h3>
-          <p>Sharpening Python, Flask, and machine learning fundamentals while building real projects step by step.</p>
+          <h3 data-i18n="priv_c2_title">Current Focus</h3>
+          <p data-i18n="priv_c2_desc">Sharpening Python, Flask, and machine learning fundamentals while building real projects step by step.</p>
         </div>
         <div class="card">
-          <h3>Personal Notes</h3>
-          <p>Write whatever personal reminders, goals, or reflections you want to keep here.</p>
+          <h3 data-i18n="priv_c3_title">Personal Notes</h3>
+          <p data-i18n="priv_c3_desc">Write whatever personal reminders, goals, or reflections you want to keep here.</p>
         </div>
       </div>
     </div>
   </main>
 
   <footer>
-    <p>Designed & Built by Ammar &copy; 2026</p>
+    <p data-i18n="footer_text">Designed & Built by Ammar &copy; 2026</p>
   </footer>
 
   <script src="js/script.js"></script>

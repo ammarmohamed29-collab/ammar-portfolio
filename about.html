@@ -3,43 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me | Ammar</title>
+  <title data-i18n="title_about">About Me | Ammar</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
   <nav>
     <a href="index.html" class="logo">&lt;Ammar<span>/</span>&gt;</a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html" class="active">About</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="about.html" class="active" data-i18n="nav_about">About</a></li>
+      <li><a href="projects.html" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
     </ul>
+    <button type="button" id="langToggleBtn" class="lang-toggle-btn" aria-label="Switch Language">
+      العربية
+    </button>
   </nav>
 
   <main class="container">
     <div class="page-header">
-      <span class="hero-badge">Who I Am</span>
-      <h1>About Me</h1>
-      <p>A closer look at my journey in software development, AI, and personal discipline.</p>
+      <span class="hero-badge" data-i18n="about_badge">Who I Am</span>
+      <h1 data-i18n="about_heading">About Me</h1>
+      <p data-i18n="about_subtitle">A closer look at my journey in software development, AI, and personal discipline.</p>
     </div>
 
     <div class="about-content">
       <div class="card about-text">
-        <p>
+        <p data-i18n="about_p1">
           Hi, I'm <strong>Ammar</strong> — a 16-year-old software developer and tech enthusiast from Egypt. My journey in programming started with a curiosity about how systems work under the hood, which quickly turned into building real-world applications from scratch.
         </p>
-        <p>
+        <p data-i18n="about_p2">
           I specialize in <strong>Python development</strong>, responsive web technologies (HTML, CSS, JavaScript, Flask), and exploring <strong>Machine Learning</strong> workflows. Whether it's architecting a multi-role management system or designing clean user interfaces, I love turning complex ideas into practical, working software.
         </p>
-        <p>
+        <p data-i18n="about_p3">
           Outside of coding, I'm deeply committed to physical discipline through <strong>boxing and strength training</strong>. Both in the ring and at the keyboard, I believe consistency and problem-solving are what drive real progress.
         </p>
       </div>
 
       <div class="card skills-box">
-        <h3>Languages & Core</h3>
+        <h3 data-i18n="skills_lang_title">Languages & Core</h3>
         <div class="tags">
           <span class="tag">Python</span>
           <span class="tag">JavaScript</span>
@@ -47,14 +53,14 @@
           <span class="tag">CSS3</span>
         </div>
 
-        <h3>Web & Frameworks</h3>
+        <h3 data-i18n="skills_web_title">Web & Frameworks</h3>
         <div class="tags">
           <span class="tag">Flask</span>
-          <span class="tag">Responsive Design</span>
+          <span class="tag" data-i18n="tag_responsive">Responsive Design</span>
           <span class="tag">REST APIs</span>
         </div>
 
-        <h3>Data Science & ML</h3>
+        <h3 data-i18n="skills_ml_title">Data Science & ML</h3>
         <div class="tags">
           <span class="tag">pandas</span>
           <span class="tag">NumPy</span>
@@ -66,11 +72,11 @@
   </main>
 
   <div class="private-gate">
-    <a href="private.html" class="private-link">Private</a>
+    <a href="private.html" class="private-link" data-i18n="private_link">Private</a>
   </div>
 
   <footer>
-    <p>Designed & Built by Ammar &copy; 2026</p>
+    <p data-i18n="footer_text">Designed & Built by Ammar &copy; 2026</p>
   </footer>
 
   <script src="js/script.js"></script>

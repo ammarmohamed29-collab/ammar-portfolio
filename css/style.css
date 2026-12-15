@@ -504,3 +504,44 @@ footer {
   border-radius: 10px;
   border: 0;
 }
+
+/* Language Toggle Button */
+.lang-toggle-btn {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.lang-toggle-btn:hover {
+  background: rgba(16, 185, 129, 0.24);
+  transform: translateY(-1px);
+}
+
+/* Arabic Mode Styling (Text & Font Only - No Layout Flip) */
+html[lang="ar"] body {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  line-height: 1.75;
+}
+
+html[lang="ar"] .video-modal-header h3,
+html[lang="ar"] .project-card,
+html[lang="ar"] p,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  letter-spacing: 0;
+}
+
+/* Keep technical/code/URL elements LTR even in Arabic mode */
+html[lang="ar"] code,
+html[lang="ar"] pre,
+html[lang="ar"] .local-protocol-btn {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

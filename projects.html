@@ -3,42 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects | Ammar</title>
+  <title data-i18n="title_projects">Projects | Ammar</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
   <nav>
     <a href="index.html" class="logo">&lt;Ammar<span>/</span>&gt;</a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="projects.html" class="active">Projects</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="about.html" data-i18n="nav_about">About</a></li>
+      <li><a href="projects.html" class="active" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
     </ul>
+    <button type="button" id="langToggleBtn" class="lang-toggle-btn" aria-label="Switch Language">
+      العربية
+    </button>
   </nav>
 
   <main class="container">
     <div class="page-header">
-      <span class="hero-badge">My Work</span>
-      <h1>Featured Projects</h1>
-      <p>A collection of software systems, web applications, and machine learning models I've built.</p>
+      <span class="hero-badge" data-i18n="projects_badge">My Work</span>
+      <h1 data-i18n="projects_heading">Featured Projects</h1>
+      <p data-i18n="projects_subtitle">A collection of software systems, web applications, and machine learning models I've built.</p>
     </div>
 
     <!-- أزرار الفلترة -->
     <div class="filter-buttons">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="python">Python</button>
-      <button class="filter-btn" data-filter="web">Web / Flask</button>
-      <button class="filter-btn" data-filter="ml">Machine Learning</button>
+      <button class="filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
+      <button class="filter-btn" data-filter="python" data-i18n="filter_python">Python</button>
+      <button class="filter-btn" data-filter="web" data-i18n="filter_web">Web / Flask</button>
+      <button class="filter-btn" data-filter="ml" data-i18n="filter_ml">Machine Learning</button>
     </div>
 
     <div class="grid-3">
       <!-- Project 1 -->
       <div class="card project-card" data-category="python">
         <div>
-          <h3>Supermarket Management System</h3>
-          <p>A multi-role management system featuring inventory tracking, automated low-stock alerts, net profit calculations, and persistent file storage.</p>
+          <h3 data-i18n="proj1_title">Supermarket Management System</h3>
+          <p data-i18n="proj1_desc">A multi-role management system featuring inventory tracking, automated low-stock alerts, net profit calculations, and persistent file storage.</p>
           <div class="tags" style="margin-top: 1rem;">
             <span class="tag">Python</span>
             <span class="tag">File I/O</span>
@@ -47,9 +53,9 @@
         </div>
         <!-- داخل كارت مشروع السوبر ماركت -->
         <div class="project-links">
-          <a href="ammar-run://supermarket" class="local-protocol-btn">Run Local</a>
+          <a href="ammar-run://supermarket" class="local-protocol-btn" data-i18n="btn_run_local">Run Local</a>
           <button type="button" class="demo-video-btn" data-youtube="u8qNHE1KF7M" data-title="Super Market Web App Demo">
-            Watch Demo ▶
+            <span data-i18n="btn_watch_demo">Watch Demo</span> ▶
           </button>
         </div>
       </div>
@@ -57,8 +63,8 @@
       <!-- Project 2 -->
       <div class="card project-card" data-category="web python">
         <div>
-          <h3>ATM Banking Web App</h3>
-          <p>An interactive banking simulation built with Python and Flask, featuring secure PIN authentication, balance tracking, and transaction history.</p>
+          <h3 data-i18n="proj2_title">ATM Banking Web App</h3>
+          <p data-i18n="proj2_desc">An interactive banking simulation built with Python and Flask, featuring secure PIN authentication, balance tracking, and transaction history.</p>
           <div class="tags" style="margin-top: 1rem;">
             <span class="tag">Python</span>
             <span class="tag">Flask</span>
@@ -66,9 +72,9 @@
           </div>
         </div>
         <div class="project-links">
-          <a href="ammar-run://atm" class="local-protocol-btn">Run Local</a>
+          <a href="ammar-run://atm" class="local-protocol-btn" data-i18n="btn_run_local">Run Local</a>
           <button type="button" class="demo-video-btn" data-youtube="bux7Y707ZsI" data-title="ATM Web App Demo">
-            Watch Demo ▶
+            <span data-i18n="btn_watch_demo">Watch Demo</span> ▶
           </button>
         </div>
       </div>
@@ -76,8 +82,8 @@
       <!-- Project 3 -->
       <div class="card project-card" data-category="ml python">
         <div>
-          <h3>Predictive ML Pipeline</h3>
-          <p>End-to-end supervised machine learning workflow with data preprocessing, exploratory analysis, and Random Forest classification.</p>
+          <h3 data-i18n="proj3_title">Predictive ML Pipeline</h3>
+          <p data-i18n="proj3_desc">End-to-end supervised machine learning workflow with data preprocessing, exploratory analysis, and Random Forest classification.</p>
           <div class="tags" style="margin-top: 1rem;">
             <span class="tag">scikit-learn</span>
             <span class="tag">pandas</span>
@@ -85,16 +91,16 @@
           </div>
         </div>
         <div class="project-links">
-          <a href="launchers/run-ml.bat" class="local-launch">Launch Local</a>
-          <a href="https://github.com" target="_blank">GitHub &rarr;</a>
+          <a href="launchers/run-ml.bat" class="local-launch" data-i18n="btn_launch_local">Launch Local</a>
+          <a href="https://github.com" target="_blank" data-i18n="btn_github">GitHub &rarr;</a>
         </div>
       </div>
 
       <!-- Project 4 -->
       <div class="card project-card" data-category="web">
         <div>
-          <h3>Personal Portfolio Website</h3>
-          <p>A responsive, dark-themed multi-page portfolio website built from scratch using pure HTML, CSS, and vanilla JavaScript.</p>
+          <h3 data-i18n="proj4_title">Personal Portfolio Website</h3>
+          <p data-i18n="proj4_desc">A responsive, dark-themed multi-page portfolio website built from scratch using pure HTML, CSS, and vanilla JavaScript.</p>
           <div class="tags" style="margin-top: 1rem;">
             <span class="tag">HTML5</span>
             <span class="tag">CSS3</span>
@@ -102,25 +108,25 @@
           </div>
         </div>
         <div class="project-links">
-          <a href="https://github.com" target="_blank">View on GitHub &rarr;</a>
+          <a href="https://github.com" target="_blank" data-i18n="btn_view_github">View on GitHub &rarr;</a>
         </div>
       </div>
     </div>
   </main>
 
   <footer>
-    <p>Designed & Built by Ammar &copy; 2026</p>
+    <p data-i18n="footer_text">Designed & Built by Ammar &copy; 2026</p>
   </footer>
   <!-- Video Demo Modal -->
   <div id="videoModal" class="video-modal" style="display: none;">
     <div class="video-modal-content">
       <div class="video-modal-header">
-        <h3 id="videoModalTitle">Project Demo</h3>
+        <h3 id="videoModalTitle" data-i18n="modal_default_title">Project Demo</h3>
         <button type="button" id="closeVideoModal" aria-label="Close">&times;</button>
       </div>
       <video id="demoVideoPlayer" controls playsinline style="width: 100%; border-radius: 12px; background: #000;">
         <source id="demoVideoSource" src="" type="video/mp4">
-        متصفحك لا يدعم تشغيل الفيديو.
+        <span data-i18n="video_not_supported">متصفحك لا يدعم تشغيل الفيديو.</span>
       </video>
     </div>
     <iframe
