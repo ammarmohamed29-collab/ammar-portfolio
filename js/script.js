@@ -100,7 +100,7 @@ if (contactForm && formStatus) {
         formStatus.textContent = isArabic
           ? `شكراً يا ${payload.name}! تم إرسال رسالتك بنجاح.`
           : `Thanks, ${payload.name}! Your message has been sent.`;
-        contactForm.reset();
+        document.getElementById('message').value = '';
       } else {
         formStatus.style.color = '#f87171';
         formStatus.textContent = isArabic
@@ -129,7 +129,7 @@ const privateLock = document.getElementById('private-lock');
 const privateContent = document.getElementById('private-content');
 
 if (unlockForm) {
-  const SECRET_CODE = '1234'; // غير الكود ده للي تحبه
+  const SECRET_CODE = '71209'; // غير الكود ده للي تحبه
 
   unlockForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -203,7 +203,65 @@ if (videoModal && videoPlayer && videoSource) {
   });
 }
 
-// 7. Language Switcher (EN <-> AR) with localStorage persistence
+// 7. Google Sign-In Handler for Contact Form
+function decodeJwtResponse(token) {
+  const base64Url = token.split('.')[1];
+  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  const jsonPayload = decodeURIComponent(
+    atob(base64)
+      .split('')
+      .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+      .join('')
+  );
+  return JSON.parse(jsonPayload);
+}
+
+window.handleGoogleSignIn = function (response) {
+  const userData = decodeJwtResponse(response.credential);
+
+  const authBox = document.getElementById('google-auth-box');
+  const form = document.getElementById('contact-form');
+
+  if (authBox && form) {
+    document.getElementById('name').value = userData.name || '';
+    document.getElementById('email').value = userData.email || '';
+    document.getElementById('verified-name').textContent = userData.name || '';
+    document.getElementById('verified-email').textContent = userData.email || '';
+
+    const avatarEl = document.getElementById('user-avatar');
+    if (avatarEl) {
+      if (userData.picture) {
+        avatarEl.src = userData.picture;
+        avatarEl.style.display = 'block';
+      } else {
+        avatarEl.style.display = 'none';
+      }
+    }
+
+    authBox.style.display = 'none';
+    form.style.display = 'block';
+  }
+};
+
+const googleSignOutBtn = document.getElementById('googleSignOutBtn');
+if (googleSignOutBtn) {
+  googleSignOutBtn.addEventListener('click', () => {
+    const authBox = document.getElementById('google-auth-box');
+    const form = document.getElementById('contact-form');
+    if (window.google && google.accounts && google.accounts.id) {
+      google.accounts.id.disableAutoSelect();
+    }
+    if (form) {
+      form.reset();
+      form.style.display = 'none';
+    }
+    if (authBox) {
+      authBox.style.display = 'block';
+    }
+  });
+}
+
+// 8. Language Switcher (EN <-> AR) with localStorage persistence
 const translations = {
   en: {
     lang_btn: 'العربية',
@@ -223,7 +281,7 @@ const translations = {
     hero_badge: 'Hi, my name is',
     hero_name: 'Ammar.',
     hero_role_prefix: 'I build software, web apps, and',
-    hero_desc: "I'm a 16-year-old software developer from Egypt focused on Python development, responsive web design, and exploring Machine Learning to build practical, real-world solutions.",
+    hero_desc: "I'm a 16-year-old software developer focused on Python development, responsive web design, and exploring Machine Learning to build practical, real-world solutions.",
     btn_explore: 'Explore My Projects',
     btn_more_about: 'More About Me',
     card1_title: '01. Python & Systems',
@@ -287,23 +345,9 @@ const translations = {
     label_message: 'Message',
     ph_message: 'Write your message here...',
     btn_send: 'Send Message',
-
-    // Private
-    lock_badge: 'Restricted Area',
-    lock_title: 'Private Notes',
-    lock_desc: 'Enter access code to view this page.',
-    ph_pass: 'Access code',
-    btn_unlock: 'Unlock',
-    pass_error: 'Incorrect code.',
-    priv_badge: 'Personal Space',
-    priv_heading: 'Private',
-    priv_subtitle: 'Personal thoughts, training notes, and things outside the public portfolio.',
-    priv_c1_title: 'Discipline & Routine',
-    priv_c1_desc: 'Staying consistent with early mornings, boxing rounds, and gym sessions builds focus that carries straight into coding.',
-    priv_c2_title: 'Current Focus',
-    priv_c2_desc: 'Sharpening Python, Flask, and machine learning fundamentals while building real projects step by step.',
-    priv_c3_title: 'Personal Notes',
-    priv_c3_desc: 'Write whatever personal reminders, goals, or reflections you want to keep here.'
+    auth_title: 'Verify Your Identity',
+    auth_desc: 'Please sign in with Google to send a message with your verified email.',
+    btn_signout: 'Change',
   },
 
   ar: {
@@ -324,7 +368,7 @@ const translations = {
     hero_badge: 'أهلاً، أنا',
     hero_name: 'عمار.',
     hero_role_prefix: 'أبني برمجيات، تطبيقات ويب، و',
-    hero_desc: 'أنا مطور برمجيات من مصر عندي 16 سنة، أركز على تطوير بايثون وتصميم الويب المتجاوب واستكشاف تعلم الآلة لبناء حلول عملية واقعية.',
+    hero_desc: 'أنا مطور برمجيات عندي 16 سنة، أركز على تطوير بايثون وتصميم الويب المتجاوب واستكشاف تعلم الآلة لبناء حلول عملية واقعية.',
     btn_explore: 'استكشف مشاريعي',
     btn_more_about: 'اعرف المزيد عني',
     card1_title: '01. بايثون والأنظمة',
@@ -388,23 +432,9 @@ const translations = {
     label_message: 'الرسالة',
     ph_message: 'اكتب رسالتك هنا...',
     btn_send: 'إرسال الرسالة',
-
-    // Private
-    lock_badge: 'منطقة مقيدة',
-    lock_title: 'ملاحظات خاصة',
-    lock_desc: 'أدخل رمز الدخول لعرض هذه الصفحة.',
-    ph_pass: 'رمز الدخول',
-    btn_unlock: 'فتح',
-    pass_error: 'رمز الدخول غير صحيح.',
-    priv_badge: 'مساحة شخصية',
-    priv_heading: 'خاص',
-    priv_subtitle: 'أفكار شخصية، ملاحظات التدريب، وأمور خارج البورتفوليو العام.',
-    priv_c1_title: 'الانضباط والروتين',
-    priv_c1_desc: 'الاستمرارية في الاستيقاظ مبكراً، جولات الملاكمة، وتمارين الجيم تبني تركيزاً ينعكس مباشرة على البرمجة.',
-    priv_c2_title: 'التركيز الحالي',
-    priv_c2_desc: 'تطوير أساسيات Python و Flask وتعلم الآلة مع بناء مشاريع حقيقية خطوة بخطوة.',
-    priv_c3_title: 'ملاحظات شخصية',
-    priv_c3_desc: 'اكتب هنا أي تذكيرات أو أهداف أو تأملات شخصية ترغب في الاحتفاظ بها.'
+    auth_title: 'تأكيد الهوية',
+    auth_desc: 'يرجى تسجيل الدخول بحساب جوجل لإرسال رسالة ببريدك الإلكتروني الموثّق.',
+    btn_signout: 'تغيير الحساب',
   }
 };
 

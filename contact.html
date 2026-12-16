@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -36,25 +37,56 @@
         <h3 data-i18n="connect_title">Connect Directly</h3>
         <p style="margin-top: 0.8rem;" data-i18n="connect_desc">Feel free to reach out through any of my social profiles or send a quick message using the form.</p>
         <ul class="social-list">
-          <li><a href="https://github.com" target="_blank" data-i18n="link_github">GitHub Profile &rarr;</a></li>
-          <li><a href="https://instagram.com" target="_blank" data-i18n="link_instagram">Instagram &rarr;</a></li>
-          <li><a href="https://tiktok.com" target="_blank" data-i18n="link_tiktok">TikTok &rarr;</a></li>
-          <li><a href="mailto:your.email@example.com" data-i18n="link_email">Email Me &rarr;</a></li>
+          <li><a href="https://github.com/ammarmohamed29-collab" target="_blank" data-i18n="link_github">GitHub Profile &rarr;</a></li>
+          <li><a href="https://www.instagram.com/ammvr_alsayed?knvt=eWs3NjVwamJydnhm&utm_source=qr" target="_blank" data-i18n="link_instagram">Instagram &rarr;</a></li>
+          <li><a href="https://www.tiktok.com/@ammvr_alsayed?_r=1&_t=ZS-9CFaymQDKdQ" target="_blank" data-i18n="link_tiktok">TikTok &rarr;</a></li>
+          <li><a href="mailto:ammar_mohamed_29@icloud.com" data-i18n="link_email">Email Me &rarr;</a></li>
         </ul>
       </div>
 
       <div class="card">
-        <form id="contact-form">
+        <!-- مرحلة 1: تسجيل الدخول بجوجل -->
+        <div id="google-auth-box" style="text-align: center; padding: 1.5rem 0;">
+          <h3 style="justify-content: center; margin-bottom: 0.6rem;" data-i18n="auth_title">Verify Your Identity</h3>
+          <p style="margin-bottom: 1.5rem; font-size: 0.92rem;" data-i18n="auth_desc">
+            Please sign in with Google to send a message with your verified email.
+          </p>
+          <div style="display: flex; justify-content: center;">
+            <div id="g_id_onload"
+                 data-client_id="215510696309-ecdcq8a1q00vp1cgkmdp9k3e50qpmhag.apps.googleusercontent.com"
+                 data-context="signin"
+                 data-ux_mode="popup"
+                 data-callback="handleGoogleSignIn"
+                 data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-shape="pill"
+                 data-theme="filled_black"
+                 data-text="signin_with"
+                 data-size="large"
+                 data-logo_alignment="left">
+            </div>
+          </div>
+        </div>
+
+        <!-- مرحلة 2: الفورم بعد تسجيل الدخول (مخفي في البداية) -->
+        <form id="contact-form" style="display: none;">
           <input type="hidden" name="access_key" id="web3formsKey" value="e18d76bb-de16-42fe-9697-39bc2dccbedb">
 
-          <div class="form-group">
-            <label for="name" data-i18n="label_name">Your Name</label>
-            <input type="text" id="name" placeholder="Enter your name" data-i18n-placeholder="ph_name" required>
+          <!-- شريط عرض الحساب المسجل -->
+          <div class="verified-user-bar">
+            <img id="user-avatar" src="" alt="User" class="verified-avatar">
+            <div class="verified-info">
+              <strong id="verified-name"></strong>
+              <span id="verified-email"></span>
+            </div>
+            <button type="button" id="googleSignOutBtn" class="signout-mini-btn" data-i18n="btn_signout">Change</button>
           </div>
-          <div class="form-group">
-            <label for="email" data-i18n="label_email">Your Email</label>
-            <input type="email" id="email" placeholder="Enter your email" data-i18n-placeholder="ph_email" required>
-          </div>
+
+          <input type="hidden" id="name">
+          <input type="hidden" id="email">
+
           <div class="form-group">
             <label for="message" data-i18n="label_message">Message</label>
             <textarea id="message" rows="4" placeholder="Write your message here..." data-i18n-placeholder="ph_message" required></textarea>
