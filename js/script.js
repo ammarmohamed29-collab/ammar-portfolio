@@ -514,23 +514,23 @@ const closeLightbox = document.getElementById('closeLightbox');
 if (galleryGrid) {
   // 1. اكتب هنا مسار كل فيديو وعنوانه (تقدر تزود سطور براحتك)
   const videosList = [
-    { src: '⁮/videos/one.mp4', title: 'فيديو 1', caption: 'اول فيديووو .. بوستكك حلووهه' },
+    { src: '⁮/videos/one.mp4', title: 'اول فيديووو .. بوستكك حلووهه', caption: '' },
   ];
 
   // 2. اكتب هنا مسار كل صورة وعنوانها (تقدر تزود سطور براحتك)
   const photosList = [
-    { src: '⁮/pics/one.jpeg', title: 'صورة 1', caption: 'اول ديت' },
-    { src: '⁮/pics/two.jpeg', title: 'صورة 2', caption: 'اول ديت برضو' },
-    { src: '⁮/pics/three.jpeg', title: 'صورة 3', caption: 'اول صوره حلوه اتصورناها' },
-    { src: '⁮/pics/four.jpeg', title: 'صورة 4', caption: 'دا كان يوم ما احتفلنا ب عيد ميلادك' },
-    { src: '⁮/pics/five.jpeg', title: 'صورة 5', caption: 'كان يوم جامد بصراحه' },
-    { src: '⁮/pics/six.jpeg', title: 'صورة 6', caption: 'احلى سيلفي' },
-    { src: '⁮/pics/seven.jpeg', title: 'صورة 7', caption: 'مواااه' },
-    { src: '⁮/pics/eight.jpeg', title: 'صورة 8', caption: 'مياااو' },
-    { src: '⁮/pics/nine.jpeg', title: 'صورة 9', caption: 'مياااو انتي' },
-    { src: '⁮/pics/ten.jpeg', title: 'صورة 10', caption: 'يوم عيد ميلادك' },
-    { src: '⁮/pics/eleven.jpeg', title: 'صورة 11', caption: 'سيلفي حلووو' },
-    { src: '⁮/pics/twelve.jpeg', title: 'صورة 12', caption: 'الصوره م حلوه بس كفايااا اني معاكي' },
+    { src: '⁮/pics/one.jpeg', title: 'اول ديت', caption: '' },
+    { src: '⁮/pics/two.jpeg', title: 'اول ديت برضو', caption: '' },
+    { src: '⁮/pics/three.jpeg', title: 'اول صوره حلوه اتصورناها', caption: '' },
+    { src: '⁮/pics/four.jpeg', title: 'دا كان يوم ما احتفلنا ب عيد ميلادك', caption: '' },
+    { src: '⁮/pics/five.jpeg', title: 'كان يوم جاااامد', caption: '' },
+    { src: '⁮/pics/six.jpeg', title: 'احلى سيلفي', caption: '' },
+    { src: '⁮/pics/seven.jpeg', title: 'مواااه', caption: '' },
+    { src: '⁮/pics/eight.jpeg', title: 'مياااو', caption: '' },
+    { src: '⁮/pics/nine.jpeg', title: 'مياااو انتي كماان', caption: '' },
+    { src: '⁮/pics/ten.jpeg', title: 'يوم عيد ميلادك', caption: '' },
+    { src: '⁮/pics/eleven.jpeg', title: 'سيلفي حلووو', caption: '' },
+    { src: '⁮/pics/twelve.jpeg', title: 'الصوره م حلوه بس كفايااا اني معاكي', caption: '' },
   ];
 
   // من هنا لتحت متغيرش حاجة - ده اللي بيعرضهم في الصفحة تلقائي
