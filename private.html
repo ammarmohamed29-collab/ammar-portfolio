@@ -45,23 +45,57 @@
       <div class="page-header">
         <span class="hero-badge" data-i18n="priv_badge">Personal Space</span>
         <h1 data-i18n="priv_heading">Private</h1>
-        <p id="A">.بما انك وصلت لحد هنا ,يبقا الكلام اللي جاي عشانك</p>
+        <p id="A">.بما انك وصلتي لحد هنا ,يبقا الكلام اللي جاي عشانك</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
           <h3 id="A">حياتي</h3>
-          <p id="A">كان ليكي تأثير كبير اوي في حياتي وغيرتيني وخليتيني احسن بكتير اوي بعد ما بقينا مع بعض</p>
+          <p id="A">كان ليكي تأثير كبير اوي في حياتي وغيرتيني وخليتيني احسن بكتير اوي بعد ما بقينا مع بعض ، انتي بجد احلى بنوته انا عرفتها ، انتي كمان م بس بنوتتي وانا علطول بقولك كدا م عارف انتي فاهمه معنى كدا ولا لا بس انتي فعلا كمان خدتي دور امي واختي وفعلا انتي احسن صاحب انا عرفتو ف حياتي كفايه بس انك تقدري تضحكيني وانا زعلان. انتي بجد احلى واحن بنوته فالدنيا يچنچونتي.</p>
         </div>
         <div class="card">
           <h3 id="A">ديني</h3>
-          <p id="A">Sharpening Python, Flask, and machine learning fundamentals while building real projects step by step.</p>
+          <p id="A">بعيدنا عن حياتنا والدنيا ف انتي كمان ساعدتيني ف اخرتي ف احنا نظمنا حياتنا بالصلاه وقراءة القران وسورة الكهف يوم الجمعه وفي حفظ كمان ان شاء الله ، انتي بجد اثرك حلو اوي عليا اه انا بدأت خطوة الصلاه بس بتشجيعنا لبعض وصلنا لإننا بقالنا شهوور محافظين عليها وربنا يثبتنا اكتر  لحد ما يكتبنا لبعض ويكتبلنا عمره وحج وكل حاجه حلوه مع بعض.</p>
         </div>
         <div class="card">
           <h3 id="A">مستقبلي</h3>
-          <p id="A">Write whatever personal reminders, goals, or reflections you want to keep here.</p>
+          <p id="A">انتي بجد حنينه اوي ومحترمه ودا اكيد اللي هبقا عايزو فالبنت اللي هتجوزها اه اي حد بيغلط بس الحلو فيكي انك لينة يعني لما بقولك ع غلط بتصلحيه وتعملي الصح ، وكمان بتسمعي كلامي لما اقولك على حاجه هو اه دا الطبيعي لو متجوزين بس دا بيحسسني ان بجد اه دي مراتي اللي هينفع اعتمد عليها واغمض عيني عن اي حاجه بتعملها عشان واثق ان عمرك ما هتقصري ، وكمان يعني بالحنيه دي هنطلع مع بعض ولاد وبنات سويين نفسيا وهنعمل بيت كويس من اللي اي حد يبقا نفسو فيه ، انا شايف ان بجد هتبقي زوجه صالحه وكمان هتبقا حياتنا حلوه اوي مش ممله دا كفايه الفعاليات اللي بتعمليها يعني دي بالدنيا كلها.</p>
+        </div>
+        <div class="card">
+          <h3 id="A"></h3>
+          <p id="A">ف الاخر عايزك تبقي عارفه اني بحبك اوي ومقدرش اعيش من غيرك عشان انتي كل حياتي وبتمنى من ربنا انو يكتبك ليا ويخليكي ليا وميحرمنيش منك ابدا ي نور عيني.</p>
         </div>
       </div>
+      <section class="gallery-section">
+        <div class="gallery-header">
+          <h2 id="galleryTitle">Best Moments</h2>
+        </div>
+
+        <div class="gallery-tabs">
+          <button type="button" class="gallery-tab active" data-tab="all">All</button>
+          <button type="button" class="gallery-tab" data-tab="photo">Photos</button>
+          <button type="button" class="gallery-tab" data-tab="video">Videos</button>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </section>
+
+      <!-- نافذة عرض الصورة الكبيرة -->
+      <div id="photoLightbox" class="lightbox-modal" style="display: none;">
+        <div class="lightbox-box">
+          <button type="button" id="closeLightbox" class="lightbox-close">&times;</button>
+          <img id="lightboxImg" src="" alt="Preview">
+          <p id="lightboxCaption"></p>
+        </div>
+      </div>
+      <section class="todo-section">
+        <div class="gallery-header">
+          <h2>Wish List</h2>
+          <!-- <p>حاجات شغال عليها أو خلصتها.</p> -->
+        </div>
+
+        <div id="todoList" class="todo-list"></div>
+      </section>
     </div>
   </main>
 

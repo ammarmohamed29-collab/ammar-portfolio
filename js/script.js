@@ -142,6 +142,35 @@ if (unlockForm) {
   });
 }
 
+// Simple Code-Controlled To-Do List
+const todoListEl = document.getElementById('todoList');
+
+if (todoListEl) {
+  // عدل هنا براحتك:
+  // done: true  = معمول قدامها علامة صح خضرا
+  // done: false = لسه ماتعملتش
+  const todoItems = [
+    { text: 'أتمشى معاكي على الكورنيش بالليل', done: true },
+    { text: 'اتصور معاكي عشان نكون عملنا ذكرايات حلوه مع بعض', done: true },
+    { text: 'نبقا قريبين من ربنا ونحافظ على صلاتنا ونبقا احسن', done: true },
+    { text: 'ننجح بجموع عالي ونفضل ساندين بعض وبنشجع بعض', done: false },
+    { text: 'نوصل لمرحله كويسه ورسميه ف علاقتنا', done: false },
+    { text: 'نحافظ على بعض ومنبعدش مهما حصل بينا', done: true }
+  ];
+
+  todoItems.forEach(item => {
+    const row = document.createElement('div');
+    row.className = item.done ? 'todo-item done' : 'todo-item';
+
+    row.innerHTML = `
+      <span class="todo-text">${item.text}</span>
+      <span class="todo-check">${item.done ? '✓' : ''}</span>
+    `;
+
+    todoListEl.appendChild(row);
+  });
+}
+
 // 5. Local Custom Protocol Handling (Local vs GitHub Pages)
 const localProtocolButtons = document.querySelectorAll('.local-protocol-btn');
 if (localProtocolButtons.length > 0 && window.location.hostname.includes('github.io')) {
@@ -295,9 +324,9 @@ const translations = {
     about_badge: 'Who I Am',
     about_heading: 'About Me',
     about_subtitle: 'A closer look at my journey in software development, AI, and personal discipline.',
-    about_p1: "Hi, I'm <strong>Ammar</strong> — a 16-year-old software developer and tech enthusiast from Egypt. My journey in programming started with a curiosity about how systems work under the hood, which quickly turned into building real-world applications from scratch.",
-    about_p2: "I specialize in <strong>Python development</strong>, responsive web technologies (HTML, CSS, JavaScript, Flask), and exploring <strong>Machine Learning</strong> workflows. Whether it's architecting a multi-role management system or designing clean user interfaces, I love turning complex ideas into practical, working software.",
-    about_p3: "Outside of coding, I'm deeply committed to physical discipline through <strong>boxing and strength training</strong>. Both in the ring and at the keyboard, I believe consistency and problem-solving are what drive real progress.",
+    about_p1: "Hi, I'm <strong>Ammar</strong> — a 16-year-old <strong>Software Developer</strong> and Technology Enthusiast from Egypt. My journey in programming started with a curiosity about how systems work under the hood, which quickly evolved into a passion for building innovative solutions and <strong>real-world applications from scratch</strong>. I specialize in <strong>Python Development</strong>, <strong>Full-Stack Web Technologies (HTML, CSS, JavaScript, and Flask)</strong>, and exploring <strong>Machine Learning workflows</strong>.",
+about_p2: "I enjoy tackling complex challenges, designing scalable systems, and creating <strong>clean, responsive user interfaces</strong>. One of my proudest achievements is securing <strong>3rd Place Nationwide in Egypt in a Codeavour Egypt 2024 competition</strong>, which strengthened my <strong>problem-solving skills</strong> and passion for competitive programming. I'm always eager to learn new technologies, improve my skills, and turn creative ideas into practical software solutions.",
+about_p3: "Beyond coding, I'm committed to physical discipline through <strong>boxing and strength training</strong>. I believe that <strong>consistency, discipline, resilience, and continuous improvement</strong> are the foundations of success, both in the ring and at the keyboard. My goal is to keep pushing my limits, expanding my knowledge, and <strong>building technology that makes a meaningful impact</strong>.",
     skills_lang_title: 'Languages & Core',
     skills_web_title: 'Web & Frameworks',
     skills_ml_title: 'Data Science & ML',
@@ -382,9 +411,9 @@ const translations = {
     about_badge: 'من أنا',
     about_heading: 'عني',
     about_subtitle: 'نظرة أقرب على رحلتي في تطوير البرمجيات، الذكاء الاصطناعي، والانضباط الشخصي.',
-    about_p1: 'أهلاً، أنا <strong>عمار</strong> — مطور برمجيات ومهتم بالتكنولوجيا عندي 16 سنة من مصر. بدأت رحلتي في البرمجة بدافع الفضول لمعرفة طريقة عمل الأنظمة من الداخل، وسرعان ما تحول ذلك إلى بناء تطبيقات واقعية من الصفر.',
-    about_p2: 'أتخصص في <strong>تطوير بايثون</strong>، وتقنيات الويب المتجاوبة (HTML, CSS, JavaScript, Flask)، واستكشاف مسارات <strong>تعلم الآلة</strong>. سواء في تصميم نظام إدارة متعدد الصلاحيات أو بناء واجهات مستخدم نظيفة، أحب تحويل الأفكار المعقدة إلى برمجيات عملية تعمل فعلياً.',
-    about_p3: 'بعيداً عن البرمجة، أهتم بشدة بالانضباط البدني من خلال <strong>الملاكمة وتمارين القوة</strong>. سواء في الحلبة أو أمام لوحة المفاتيح، أؤمن أن الاستمرارية وحل المشكلات هما أساس التقدم الحقيقي.',
+    about_p1: 'أهلاً، أنا <strong>عمار</strong>، <strong>مطور برمجيات</strong> ومهتم بالتكنولوجيا، عندي 16 سنة ومن مصر. بدأت رحلتي في البرمجة بدافع الفضول لمعرفة الأنظمة بتشتغل إزاي من الداخل، والفضول ده اتحول مع الوقت لشغف ببناء حلول مبتكرة وتطوير <strong>تطبيقات ومشاريع حقيقية من الصفر</strong>. متخصص في تطوير البرامج باستخدام <strong>Python</strong>، وتطوير مواقع الويب باستخدام <strong>HTML وCSS وJavaScript وFlask</strong>، وبستكشف كمان مجال <strong>Machine Learning</strong>.',
+    about_p2: 'بحب أواجه التحديات البرمجية المعقدة، وأصمم أنظمة قابلة للتطوير، وأبني <strong>واجهات مستخدم بسيطة وعصرية ومتجاوبة</strong>. ومن أهم إنجازاتي إني حققت <strong>المركز الثالث على مستوى الجمهورية في مسابقة Codeavour Egypt 2024</strong>، وده كان إنجاز مهم بالنسبالي وساعدني أطور مهاراتي في <strong>حل المشكلات والتفكير الإبداعي</strong>. دايمًا بحاول أتعلم تقنيات جديدة، وأطور من مهاراتي، وأحوّل أفكاري لحلول برمجية عملية.',
+    about_p3: 'بعيدًا عن البرمجة، أنا مهتم بالرياضة والانضباط البدني، وبمارس <strong>الملاكمة وتدريبات القوة</strong>. مؤمن إن <strong>الاستمرارية والانضباط والإصرار والتطوير المستمر</strong> هما أساس النجاح، سواء في حلبة الملاكمة أو قدام الكيبورد. هدفي إني أفضل أطور من نفسي، وأوسع معرفتي، وأبني <strong>مشاريع وتكنولوجيا يكون ليها تأثير حقيقي</strong>.',
     skills_lang_title: 'اللغات والأساسيات',
     skills_web_title: 'الويب وأطر العمل',
     skills_ml_title: 'علوم البيانات وتعلم الآلة',
@@ -473,3 +502,90 @@ if (langToggleBtn) {
 }
 
 applyLanguage(localStorage.getItem('site_lang') || 'en');
+
+// كود معرض الصور والفيديوهات
+const galleryGrid = document.getElementById('galleryGrid');
+const galleryTabs = document.querySelectorAll('.gallery-tab');
+const photoLightbox = document.getElementById('photoLightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const closeLightbox = document.getElementById('closeLightbox');
+
+if (galleryGrid) {
+  // 1. اكتب هنا مسار كل فيديو وعنوانه (تقدر تزود سطور براحتك)
+  const videosList = [
+    { src: '⁮/videos/one.mp4', title: 'فيديو 1', caption: 'اول فيديووو .. بوستكك حلووهه' },
+  ];
+
+  // 2. اكتب هنا مسار كل صورة وعنوانها (تقدر تزود سطور براحتك)
+  const photosList = [
+    { src: '⁮/pics/one.jpeg', title: 'صورة 1', caption: 'اول ديت' },
+    { src: '⁮/pics/two.jpeg', title: 'صورة 2', caption: 'اول ديت برضو' },
+    { src: '⁮/pics/three.jpeg', title: 'صورة 3', caption: 'اول صوره حلوه اتصورناها' },
+    { src: '⁮/pics/four.jpeg', title: 'صورة 4', caption: 'دا كان يوم ما احتفلنا ب عيد ميلادك' },
+    { src: '⁮/pics/five.jpeg', title: 'صورة 5', caption: 'كان يوم جامد بصراحه' },
+    { src: '⁮/pics/six.jpeg', title: 'صورة 6', caption: 'احلى سيلفي' },
+    { src: '⁮/pics/seven.jpeg', title: 'صورة 7', caption: 'مواااه' },
+    { src: '⁮/pics/eight.jpeg', title: 'صورة 8', caption: 'مياااو' },
+    { src: '⁮/pics/nine.jpeg', title: 'صورة 9', caption: 'مياااو انتي' },
+    { src: '⁮/pics/ten.jpeg', title: 'صورة 10', caption: 'يوم عيد ميلادك' },
+    { src: '⁮/pics/eleven.jpeg', title: 'صورة 11', caption: 'سيلفي حلووو' },
+    { src: '⁮/pics/twelve.jpeg', title: 'صورة 12', caption: 'الصوره م حلوه بس كفايااا اني معاكي' },
+  ];
+
+  // من هنا لتحت متغيرش حاجة - ده اللي بيعرضهم في الصفحة تلقائي
+  const allMedia = [
+    ...videosList.map(item => ({ ...item, type: 'video' })),
+    ...photosList.map(item => ({ ...item, type: 'photo' }))
+  ];
+
+  function renderGallery(filter = 'all') {
+    galleryGrid.innerHTML = '';
+    const itemsToShow = allMedia.filter(item => filter === 'all' || item.type === filter);
+
+    itemsToShow.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'gallery-item';
+
+      const mediaHtml = item.type === 'photo'
+        ? `<img src="${item.src}" alt="${item.title}" class="gallery-media gallery-photo-img" loading="lazy">`
+        : `<video class="gallery-media" src="${item.src}" controls preload="metadata"></video>`;
+
+      card.innerHTML = `
+        ${mediaHtml}
+        <div class="gallery-meta">
+          <span class="gallery-badge">${item.type === 'photo' ? 'PHOTO' : 'VIDEO'}</span>
+          <h3>${item.title}</h3>
+          <p>${item.caption || ''}</p>
+        </div>
+      `;
+
+      if (item.type === 'photo' && photoLightbox && lightboxImg) {
+        card.querySelector('.gallery-photo-img').addEventListener('click', () => {
+          lightboxImg.src = item.src;
+          if (lightboxCaption) lightboxCaption.textContent = item.caption || item.title;
+          photoLightbox.style.display = 'flex';
+        });
+      }
+
+      galleryGrid.appendChild(card);
+    });
+  }
+
+  galleryTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      galleryTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderGallery(tab.getAttribute('data-tab'));
+    });
+  });
+
+  if (closeLightbox && photoLightbox) {
+    closeLightbox.addEventListener('click', () => {
+      photoLightbox.style.display = 'none';
+      lightboxImg.src = '';
+    });
+  }
+
+  renderGallery('all');
+}
