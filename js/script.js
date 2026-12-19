@@ -589,3 +589,42 @@ if (galleryGrid) {
 
   renderGallery('all');
 }
+
+// Extra Photos Section (Code-Controlled)
+const extraPhotosGrid = document.getElementById('extraPhotosGrid');
+
+if (extraPhotosGrid) {
+  const extraPhotosList = [
+    { src: '⁮/more/one.jpeg', title: 'كان نفسي فيها اوييي .. وعلفكره يعني م بمشي منغيرها', caption: '' },
+    { src: '⁮/more/two.jpeg', title: 'كلامك دا بيرفع معنوياتي', caption: '' },
+    { src: '⁮/more/three.jpeg', title: 'التوحفهه دي عمري ما بقلعها من ايدي', caption: '' },
+    { src: '⁮/more/four.jpeg', title: 'باكدج توحفهه', caption: '' },
+    { src: '⁮/more/five.jpeg', title: 'دبدووبب', caption: '' },
+    { src: '⁮/more/six.jpeg', title: 'احلى حاجه في عيد ميلادي عموماا', caption: '' }
+  ];
+
+  extraPhotosList.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'gallery-item extra-photo-card';
+
+    card.innerHTML = `
+      <img src="${item.src}" alt="${item.title}" class="gallery-media" loading="lazy">
+      <div class="gallery-meta">
+        <span class="gallery-badge">PHOTO</span>
+        <h3>${item.title}</h3>
+        <p>${item.caption || ''}</p>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      if (photoLightbox && lightboxImg) {
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.title;
+        if (lightboxCaption) lightboxCaption.textContent = item.caption || item.title;
+        photoLightbox.style.display = 'flex';
+      }
+    });
+
+    extraPhotosGrid.appendChild(card);
+  });
+}

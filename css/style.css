@@ -887,3 +887,11 @@ html[lang="ar"] .local-protocol-btn {
   color: #090D16;
   box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
 }
+
+.extra-photos-section {
+  margin-top: 3.5rem;
+}
+
+.extra-photo-card {
+  cursor: zoom-in;
+}
