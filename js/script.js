@@ -530,7 +530,7 @@ if (galleryGrid) {
     { src: '⁮/pics/nine.jpeg', title: 'مياااو انتي كماان', caption: '' },
     { src: '⁮/pics/ten.jpeg', title: 'يوم عيد ميلادك', caption: '' },
     { src: '⁮/pics/eleven.jpeg', title: 'سيلفي حلووو', caption: '' },
-    { src: '⁮/pics/twelve.jpeg', title: 'الصوره م حلوه بس كفايااا اني معاكي', caption: '' },
+    { src: '⁮/pics/twelve.jpeg', title: 'الصوره معفنهه بس كفايااا اني معاكي', caption: '' },
   ];
 
   // من هنا لتحت متغيرش حاجة - ده اللي بيعرضهم في الصفحة تلقائي
